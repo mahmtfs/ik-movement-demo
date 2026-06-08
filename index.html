@@ -121,6 +121,22 @@
                   unityInstance.SetFullscreen(1);
                 };
 
+                let userHasInteracted = false;
+
+                canvas.addEventListener('click', () => {
+                  userHasInteracted = true;
+                });
+
+                const originalRequestPointerLock = canvas.requestPointerLock || canvas.mozRequestPointerLock || canvas.webkitRequestPointerLock;
+                
+                canvas.requestPointerLock = function() {
+                  if (userHasInteracted) {
+                    originalRequestPointerLock.apply(canvas);
+                  } else {
+                    console.log("Pointer lock blocked until user clicks the canvas.");
+                  }
+                };
+
               }).catch((message) => {
                 alert(message);
               });
